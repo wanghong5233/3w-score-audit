@@ -11,7 +11,11 @@ NAMES = ["DeepSeek", "Qwen", "Pointwise forest", "DeepSeek staged", "Qwen A",
 def load():
     for line in (HERE/"SHA256SUMS").read_text("ascii").splitlines():
         expected, name = line.split("  ")
-        if sha256((HERE/name).read_bytes()).hexdigest() != expected:
+        payload = (HERE/name).read_bytes()
+        # Git for Windows can check out text with CRLF. Preserve binary data.
+        if name in {"README.md", "LICENSE", "recompute.py"}:
+            payload = payload.replace(b"\r\n", b"\n")
+        if sha256(payload).hexdigest() != expected:
             raise ValueError("File integrity check failed for "+name)
     with np.load(HERE/"counts.npz", allow_pickle=False) as data:
         d = {k:data[k] for k in data.files}

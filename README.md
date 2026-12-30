@@ -6,13 +6,13 @@ How much does a diagnostic score tell us about when a program changes its predic
 
 ## Run
 
-Download the [v1.0.0 source archive](https://github.com/wanghong5233/3w-score-audit/archive/refs/tags/v1.0.0.zip) or clone the repository. Extract the files together and run the following command in the directory containing `counts.npz`.
+Download the [v1.0.1 source archive](https://github.com/wanghong5233/3w-score-audit/archive/refs/tags/v1.0.1.zip) or clone the repository. Extract the files together and run the following command in the directory containing `counts.npz`.
 
 ```text
 python -B recompute.py
 ```
 
-Use Python 3.11 with NumPy 1.26.4 for the tested random-number stream. NumPy is the only third-party dependency. If needed, install it in a separate environment with `python -m pip install numpy==1.26.4` before going offline. Use an ordinary interpreter with assertions enabled. The program verifies SHA256SUMS before loading numeric arrays, prints the results and writes no files.
+Use Python 3.11 with NumPy 1.26.4 for the tested random-number stream. NumPy is the only third-party dependency. If needed, install it in a separate environment with `python -m pip install numpy==1.26.4` before going offline. Use an ordinary interpreter with assertions enabled. The program checks SHA256SUMS, prints the results and writes no files. It normalizes Windows line endings in text files and verifies the numerical file byte for byte.
 
 ## What to compare
 
